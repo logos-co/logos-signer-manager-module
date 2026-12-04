@@ -62,7 +62,7 @@ stays in `signing`, and each later call checks how the job stands:
 | — | `enroll_seed`, `name_seed`, `forget_seed` | a configured **signer** module; `name_seed` and `forget_seed` only for a seed it holds |
 | A | `wallet_settings`, `unlock_wallet`, `unlock_progress`, `cancel_unlock`, `lock_wallets`, `set_rule`, `change_keys`, `set_names`, `create_password`, `rename_password`, `change_password`, `remove_password` | a configured **approver** |
 | A and D | `access_requests`, `acknowledge_access`, `approve_access`, `reject_access` | an approver for opens (its consent), or the custodian |
-| D | `open_accounts`, `unlock`, `lock` | a configured **custodian** (default `evm_keystore_ui`, the keys app) |
+| D | `open_accounts`, `unlock`, `lock` | a configured **custodian** (default `evm_keystore_ui_backend`, the keys app's backend) |
 | — | `account_descriptors`, and `close_account` for one's own wallet | a module the wallet is open for |
 | A and D | `unlocked`, `unattended_signatures` | the approver or the custodian |
 
@@ -77,9 +77,9 @@ changes nothing. `signers` lists the signer modules consulted, in order; when se
 account, that order breaks ties between them (see
 [One account, several signers](#one-account-several-signers)). Defaults: approver
 `evm_signer_ui_backend` (the signer app's backend; the app's view is refused), custodian
-`evm_keystore_ui` (for the open and unlock requests to come), signers `keystore_module`,
-`keycard_shell_module` and `keycard_module`, so a device module the person installs is consulted
-with nothing to configure.
+`evm_keystore_ui_backend` (the keys app's backend, for the open and unlock requests to come),
+signers `keystore_module`, `keycard_shell_module` and `keycard_module`, so a device module the
+person installs is consulted with nothing to configure.
 `qr_signer_module` is not a default while the QR signer is unreleased; configured, it comes last,
 and needs no connection: a Keycard Shell's account it shares with the Shell's USB module is signed
 over USB by default while the Shell is connected.

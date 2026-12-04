@@ -5,8 +5,10 @@
 /// app's backend, which runs as a core module under this name. The app's view reaches the manager
 /// only through it.
 pub const DEFAULT_APPROVER: &str = "evm_signer_ui_backend";
-/// The surface that decides which accounts are opened and unlocked for which wallets.
-pub const DEFAULT_CUSTODIAN: &str = "evm_keystore_ui";
+/// The surface that decides which accounts are opened and unlocked for which wallets: the
+/// Keystore app's backend, which runs as a core module under this name. The app's view reaches the
+/// manager only through it.
+pub const DEFAULT_CUSTODIAN: &str = "evm_keystore_ui_backend";
 /// The signer modules consulted, in order, when nothing configures them. A device module that
 /// isn't installed offers nothing (`registry.rs`).
 pub const DEFAULT_SIGNERS: &[&str] = &["keystore_module", "keycard_shell_module", "keycard_module"];
@@ -140,6 +142,16 @@ mod tests {
         assert!(holds_any_role(&r.approvers, &m("evm_signer_ui_backend")));
         for who in [m("evm_signer_ui"), m("evm_signer_ui_backend_x"), m("evm_signer_ui_backends")] {
             assert!(!holds_any_role(&r.approvers, &who), "{who:?}");
+        }
+    }
+
+    // The Keystore app's backend, not its view: the view has no business calling the manager directly.
+    #[test]
+    fn the_keystore_app_backend_not_its_view() {
+        let r = Roles::default();
+        assert!(holds_any_role(&r.custodians, &m("evm_keystore_ui_backend")));
+        for who in [m("evm_keystore_ui"), m("evm_keystore_ui_backend_x"), m("evm_keystore_ui_backends")] {
+            assert!(!holds_any_role(&r.custodians, &who), "{who:?}");
         }
     }
 
