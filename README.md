@@ -10,8 +10,9 @@ the account's public material before anyone can collect a result.
 The approval API is `keystore_module`'s, with the same names and shapes:
 - **Requesters**, any named module: `request_approval`, `approval_status`, `fetch_result`,
   `ack_result` and `cancel_approval`.
-- **The approver**, the signer app: `pending`, `acknowledge`, `approve` and `reject`, and
-  `choose_signer` and `approval_signers` to pick which signer holding the account signs.
+- **The approver**, the signer app through its backend, the core module `evm_signer_ui_backend`:
+  `pending`, `acknowledge`, `approve` and `reject`, and `choose_signer` and `approval_signers` to
+  pick which signer holding the account signs. The app's view is refused, like any other caller.
 
 A requester or an approver moving here changes only the module it calls. The results are byte for
 byte what the keystore returned when it signed itself.
