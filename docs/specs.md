@@ -20,9 +20,10 @@ requester or an approver changes only the module it calls.
    The manager parses the intent once, finds every signer that holds the account, and for a
    Bitcoin request reads the PSBT against the wallet's xpub. A request no holder can take is
    refused here, before anything is shown.
-2. The approver (the signer app, `evm_signer_ui`) calls `pending` and `acknowledge`. It gets
-   the manager's own lines, the requester's claim apart from them, the commitment to echo
-   back, the signer it goes to and what that signer collects: a password, a PIN, or nothing.
+2. The approver (the signer app's backend, `evm_signer_ui_backend`) calls `pending` and
+   `acknowledge`. It gets the manager's own lines, the requester's claim apart from them, the
+   commitment to echo back, the signer it goes to and what that signer collects: a password, a
+   PIN, or nothing.
    It also gets every signer holding the account, so the person can choose another with
    `choose_signer` (see [One account, several signers](#one-account-several-signers)).
    `unlocked` says an unlock covers the request, so the person approves without a password.
@@ -52,7 +53,7 @@ stays in `signing`, and each later call checks how the job stands:
 
 | Tier | Methods | Admits |
 |---|---|---|
-| A | `pending`, `acknowledge`, `choose_signer`, `approval_signers`, `approve`, `reject` | a configured **approver** (default `evm_signer_ui`) |
+| A | `pending`, `acknowledge`, `choose_signer`, `approval_signers`, `approve`, `reject` | a configured **approver** (default `evm_signer_ui_backend`, the signer app's backend) |
 | B | `request_approval`, `approval_status`, `fetch_result`, `ack_result`, `cancel_approval` | any **named module**; all but the first also need the receipt |
 | B | `roster` | any **named module** |
 | C | `accounts`, `signers`, `caller_identity`, and for now `configure` | anyone |
@@ -61,7 +62,7 @@ stays in `signing`, and each later call checks how the job stands:
 | — | `enroll_seed`, `name_seed`, `forget_seed` | a configured **signer** module; `name_seed` and `forget_seed` only for a seed it holds |
 | A | `wallet_settings`, `unlock_wallet`, `unlock_progress`, `cancel_unlock`, `lock_wallets`, `set_rule`, `change_keys`, `set_names`, `create_password`, `rename_password`, `change_password`, `remove_password` | a configured **approver** |
 | A and D | `access_requests`, `acknowledge_access`, `approve_access`, `reject_access` | an approver for opens (its consent), or the custodian |
-| D | `open_accounts`, `unlock`, `lock` | a configured **custodian** (default `evm_keystore_ui`, the keys app) |
+| D | `open_accounts`, `unlock`, `lock` | a configured **custodian** (default `evm_keystore_ui_backend`, the keys app's backend) |
 | — | `account_descriptors`, and `close_account` for one's own wallet | a module the wallet is open for |
 | A and D | `unlocked`, `unattended_signatures` | the approver or the custodian |
 
@@ -74,9 +75,11 @@ is never a named module.
 keystore's: a role or list the document doesn't name is held by nobody, and a malformed document
 changes nothing. `signers` lists the signer modules consulted, in order; when several hold the same
 account, that order breaks ties between them (see
-[One account, several signers](#one-account-several-signers)). Defaults: approver `evm_signer_ui`, custodian `evm_keystore_ui`
-(for the open and unlock requests to come), signers `keystore_module`, `keycard_shell_module` and
-`keycard_module`, so a device module the person installs is consulted with nothing to configure.
+[One account, several signers](#one-account-several-signers)). Defaults: approver
+`evm_signer_ui_backend` (the signer app's backend; the app's view is refused), custodian
+`evm_keystore_ui_backend` (the keys app's backend, for the open and unlock requests to come),
+signers `keystore_module`, `keycard_shell_module` and `keycard_module`, so a device module the
+person installs is consulted with nothing to configure.
 `qr_signer_module` is not a default while the QR signer is unreleased; configured, it comes last,
 and needs no connection: a Keycard Shell's account it shares with the Shell's USB module is signed
 over USB by default while the Shell is connected.
