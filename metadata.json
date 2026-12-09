@@ -1,6 +1,6 @@
 {
   "name": "signer_manager_module",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Signer manager: takes signature requests, shows them through the signer app, and has each account's signer sign. Holds no keys.",
   "author": "Logos Core Team",
   "type": "core",
